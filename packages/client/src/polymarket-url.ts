@@ -6,13 +6,11 @@ export function parsePolymarketSlugUrl(
   rawUrl: string,
   resource: PolymarketUrlResource,
 ): string {
-  let url: URL;
-
-  try {
-    url = new URL(rawUrl);
-  } catch (cause) {
-    throw new UserInputError('Expected a valid Polymarket URL.', { cause });
+  if (!URL.canParse(rawUrl)) {
+    throw new UserInputError('Expected a valid Polymarket URL.');
   }
+
+  const url = new URL(rawUrl);
 
   if (
     url.protocol !== 'https:' ||
