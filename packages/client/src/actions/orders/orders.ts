@@ -52,9 +52,7 @@ function generateOrderSalt(): bigint {
 
   globalThis.crypto.getRandomValues(bytes);
 
-  const value = BigInt(
-    `0x${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`,
-  );
+  const value = new DataView(bytes.buffer).getBigUint64(0, false);
 
   // Cap the salt to 53 bits (Number.MAX_SAFE_INTEGER == 2^53 - 1).
   //
