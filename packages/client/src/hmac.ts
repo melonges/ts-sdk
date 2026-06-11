@@ -33,6 +33,8 @@
  * }
  * ```
  */
+const textEncoder = new TextEncoder();
+
 export async function buildHmacSignature(
   secret: string,
   timestamp: number,
@@ -56,7 +58,7 @@ export async function buildHmacSignature(
   const signature = await globalThis.crypto.subtle.sign(
     'HMAC',
     cryptoKey,
-    new TextEncoder().encode(message),
+    textEncoder.encode(message),
   );
 
   return toUrlSafeBase64(arrayBufferToBase64(signature));
@@ -68,22 +70,14 @@ function base64ToArrayBuffer(base64: string): ArrayBuffer {
     .replace(/_/g, '/')
     .replace(/[^A-Za-z0-9+/=]/g, '');
   const binaryString = atob(sanitizedBase64);
-  const bytes = new Uint8Array(binaryString.length);
-
-  for (let index = 0; index < binaryString.length; index += 1) {
-    bytes[index] = binaryString.charCodeAt(index);
-  }
+  const bytes = Uint8Array.from(binaryString, (byte) => byte.charCodeAt(0));
 
   return bytes.buffer;
 }
 
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
-  let binary = '';
-
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
+  const binary = String.fromCharCode(...bytes);
 
   return btoa(binary);
 }
