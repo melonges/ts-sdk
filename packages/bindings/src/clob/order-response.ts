@@ -38,7 +38,7 @@ export enum OrderPostStatus {
   DELAYED = 'delayed',
 }
 
-export const OrderPostStatusSchema = z.nativeEnum(OrderPostStatus);
+export const OrderPostStatusSchema = z.enum(OrderPostStatus);
 
 export enum OrderResponseErrorCode {
   UNMATCHED = 'unmatched',
@@ -52,9 +52,7 @@ export enum OrderResponseErrorCode {
   UNKNOWN = 'unknown',
 }
 
-export const OrderResponseErrorCodeSchema = z.nativeEnum(
-  OrderResponseErrorCode,
-);
+export const OrderResponseErrorCodeSchema = z.enum(OrderResponseErrorCode);
 
 export type AcceptedOrderResponse = {
   ok: true;
